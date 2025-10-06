@@ -25,24 +25,25 @@ export default function RifaJulinhaPage() {
             </header>
 
             {/* Hero Banner */}
-            <section className="mt-[72px] relative">
-                <div className="w-full overflow-hidden">
-                    <div className="relative w-full h-[500px] 2xl:h-[600px]">
-                        <Image
-                            src="/julinha.png"
-                            alt="Campanha Salve a Julinha"
-                            fill
-                            className="object-fill lg:object-cover "
-                            priority
-                        />
-                    </div>
+            <section className="mt-[72px] h-full w-full relative">
+                <div className="w-full h-full overflow-hidden max-h-[500px]">
+                  <div className="relative w-full h-full xl:h-[500px]">
+                    <img
+                      src="/julinha.png"
+                      alt="Campanha Salve a Julinha"
+                      className="
+                    object-cover w-full h-full          /* Default (mobile) styles */
+                    xl:absolute xl:bottom-0 xl:h-auto   /* XL and larger screens styles */
+                "
+                    />
+                  </div>
                 </div>
             </section>
 
-            {/* Campanhas Section */}
-            <section className="container mx-auto px-4 py-6 max-w-2xl">
-                <div className="flex items-center gap-3 mb-6">
-                    <div className="border border-[#0D0C22]/10 p-2  rounded-xl">
+          {/* Campanhas Section */}
+          <section className="container mx-auto px-4 py-6 max-w-2xl">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="border border-[#0D0C22]/10 p-2  rounded-xl">
                         <Ticket className="w-6 h-6 text-[#0D0C22]"/>
                     </div>
                     <div>
@@ -129,7 +130,7 @@ export default function RifaJulinhaPage() {
                     >
                         <div className="flex gap-4">
                             <Image
-                                src="/jorge-mateus-guitar.jpg"
+                                src="https://rifei.imgix.net/uploads/images/fyc1i7h2gjbdfdholwnzsbc9.jpg?auto=format&ixlib=react-9.10.0&w=1946"
                                 alt="Violão Jorge e Mateus"
                                 width={80}
                                 height={80}
@@ -153,7 +154,7 @@ export default function RifaJulinhaPage() {
                     >
                         <div className="flex gap-4">
                             <Image
-                                src="/beach-tennis-kit.jpg"
+                                src="https://rifei.imgix.net/uploads/images/dopti7cfqlbp9t8ctwupvqan.png?auto=format&ixlib=react-9.10.0&w=1946"
                                 alt="Super Kit Beach Tennis"
                                 width={80}
                                 height={80}
@@ -177,7 +178,7 @@ export default function RifaJulinhaPage() {
                     >
                         <div className="flex gap-4">
                             <Image
-                                src="/julinha-solidarity-campaign.jpg"
+                                src="https://rifei.imgix.net/uploads/images/oshn5v3lab6bcewib8e1lkhu.png?auto=format&ixlib=react-9.10.0&w=181"
                                 alt="RIFA SOLIDÁRIA DA JULINHA"
                                 width={80}
                                 height={80}
@@ -201,7 +202,7 @@ export default function RifaJulinhaPage() {
                     >
                         <div className="flex gap-4">
                             <Image
-                                src="/gustavo-lima-concert-tickets.jpg"
+                                src="https://rifei.imgix.net/uploads/images/fnvcd1bbd5g61w7sta3ns6y0.png?auto=format&ixlib=react-9.10.0&w=181"
                                 alt="Rifa 03 Ingressos Show Gustavo Lima em BH"
                                 width={80}
                                 height={80}
@@ -226,7 +227,7 @@ export default function RifaJulinhaPage() {
                     >
                         <div className="flex gap-4">
                             <Image
-                                src="/cameroon-national-team-jersey.jpg"
+                                src="https://rifei.imgix.net/uploads/images/cmow62p0ckxxx1le7dg55kcz.png?auto=format&ixlib=react-9.10.0&w=181"
                                 alt="Camisa da Seleção de Camarões Oficial"
                                 width={80}
                                 height={80}
@@ -251,7 +252,7 @@ export default function RifaJulinhaPage() {
                     >
                         <div className="flex gap-4">
                             <Image
-                                src="/santos-fc-autographed-jersey.jpg"
+                                src="https://rifei.imgix.net/uploads/images/cgrkz0v549nzvq5ewsfbmi36.png?auto=format&ixlib=react-9.10.0&w=181"
                                 alt="Camisa do Santos Autografada"
                                 width={80}
                                 height={80}
@@ -276,7 +277,7 @@ export default function RifaJulinhaPage() {
                     >
                         <div className="flex gap-4">
                             <Image
-                                src="/sao-paulo-fc-autographed-jerseys.jpg"
+                                src="https://rifei.imgix.net/uploads/images/lto3oanpy333fozn1biv66r6.png?auto=format&ixlib=react-9.10.0&w=181"
                                 alt="Camisas do São Paulo Autografadas + Brindes"
                                 width={80}
                                 height={80}
@@ -309,7 +310,7 @@ export default function RifaJulinhaPage() {
                     >
                         <div className="flex gap-4">
                             <Image
-                                src="/fluminense-autographed-jersey-pink.jpg"
+                                src="https://rifei.imgix.net/uploads/images/z49yljjbdhmlx1kj8mslzdkk.png?auto=format&ixlib=react-9.10.0&w=181"
                                 alt="Camisa do Fluminense Autografada"
                                 width={80}
                                 height={80}
@@ -334,7 +335,7 @@ export default function RifaJulinhaPage() {
                     >
                         <div className="flex gap-4">
                             <Image
-                                src="/luxury-apartment-building-purple.jpg"
+                                src="https://rifei.imgix.net/uploads/images/jek3ffzyqq33uwo72bvka46x.png?auto=format&ixlib=react-9.10.0&w=181"
                                 alt="Apartamento com Área Privativa"
                                 width={80}
                                 height={80}

@@ -59,16 +59,16 @@ export default function RaffleDetailPage() {
 
             {/* Main Content */}
             <main className="mt-[72px] container mx-auto px-4 py-8 max-w-3xl">
-                <div className="grid grid-cols-3  gap-4">
+                <div className="grid md:grid-cols-3  gap-4">
                     {/* Left Column - Campaign Image */}
                     <div className="bg-white col-span-2 rounded-lg overflow-hidden shadow-sm border border-[#E5E8EB]">
                         <div className="relative w-full aspect-video h-full">
                             <Image
                                 src="/julinha-campanha.jpeg"
                                 alt="Rifa TERA Completo 0 KM ou 140 Mil no PIX"
-                                fill
                                 priority
-                                className="object-fill"
+                                fill
+                                className="object-cover"
 
                             />                        </div>
                     </div>
@@ -85,7 +85,7 @@ export default function RaffleDetailPage() {
                         </div>
 
                         {/* Countdown Timer */}
-                        <div className="bg-white rounded-lg p-6 border border-[#E5E8EB]">
+                        <div className=" bg-white rounded-lg p-6 border border-[#E5E8EB]">
                             <p className="text-[#828791] text-sm mb-3">Sorteio em:</p>
                             <div className="flex gap-4">
                                 <div className="flex flex-col items-center">
@@ -106,7 +106,7 @@ export default function RaffleDetailPage() {
                 </div>
 
                 {/* Prizes Section */}
-                <div className="mt-8 bg-white rounded-lg p-6 border border-[#EDEDF1]">
+                <div className="mt-4 bg-white rounded-lg p-6 border border-[#EDEDF1]">
                     <h2 className="text-[#0D0C22] font-bold text-xl mb-4">Prêmios:</h2>
                     <div className="space-y-3">
                         <div className="flex items-start gap-2">
@@ -120,7 +120,7 @@ export default function RaffleDetailPage() {
                 </div>
 
                 {/* Description Section */}
-                <div className="mt-8 bg-white rounded-lg p-6 border border-[#EDEDF1]">
+                <div className="mt-4 bg-white rounded-lg p-6 border border-[#EDEDF1]">
                     <h2 className="text-[#0D0C22] font-bold text-xl mb-4">Descrição:</h2>
                     <div className="space-y-4 text-[#828791]">
                         <div className="flex items-start gap-2">
@@ -160,7 +160,7 @@ export default function RaffleDetailPage() {
                 </div>
 
                 {/* Tickets Section */}
-                <div className="mt-8 bg-white rounded-lg p-6 border border-[#EDEDF1]">
+                <div className="mt-4 bg-white rounded-lg p-6 border border-[#EDEDF1]">
                     <div className="flex items-center justify-between mb-6">
                         <div className="flex items-center gap-3">
                             <div className=" p-2 rounded">
@@ -259,7 +259,7 @@ export default function RaffleDetailPage() {
                 </div>
 
                 {/* Top Buyers Section */}
-                <div className="mt-8 bg-white rounded-lg p-6 border border-[#EDEDF1]">
+                <div className="mt-4 bg-white rounded-lg p-6 border border-[#EDEDF1]">
                     <div className="flex items-center gap-3 mb-6">
                         <BarChart3 className="w-6 h-6 text-[#0D0C22]"/>
                         <h2 className="text-[#0D0C22] font-bold text-xl">Maiores compradores</h2>

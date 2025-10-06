@@ -1,8 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-    images: {
-        remotePatterns: [new URL('https://rifei.imgix.net/uploads/**')],
-    },};
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "rifei.imgix.net",
+        pathname: "/uploads/**",
+      },
+    ],
+  },
+};
 
 export default nextConfig;

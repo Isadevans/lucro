@@ -166,6 +166,37 @@ export default function CheckoutPage() {
     }
   }
 
+  const OrderSummary = () => (
+    <div className="bg-white rounded-lg p-6 border border-[#EDEDF1]">
+      <div className="flex items-start gap-3 mb-6">
+        <div>
+          <h3 className="text-[#0D0C22] font-semibold text-sm leading-tight">
+            Bilhete da Rifa
+          </h3>
+          <p className="text-[#828791] text-xs mt-1">Quantidade: 1</p>
+        </div>
+      </div>
+
+      <div className="space-y-3 pt-4 border-t border-[#EDEDF1]">
+        <div className="flex items-start justify-between text-sm">
+          <div className="flex items-start gap-2 text-[#828791]">
+            <span>Subtotal</span>
+          </div>
+          <span className="text-[#0D0C22]">R$ {basePrice.toFixed(2)}</span>
+        </div>
+
+        <div
+          className="flex items-center justify-between font-semibold pt-3 border-t border-[#EDEDF1]">
+          <div className="flex items-center gap-2 text-[#0D0C22]">
+            <span className="text-lg">$</span>
+            <span>Total</span>
+          </div>
+          <span className="text-[#0D0C22] text-lg">R$ {calculateTotal().toFixed(2)}</span>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div className="min-h-screen bg-[#F8F8FA]">
       {/* Header */}
@@ -190,9 +221,9 @@ export default function CheckoutPage() {
       <main className="mt-[72px] container mx-auto px-4 py-8 max-w-4xl">
 
 
-        <div className="grid  grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
           {/* Left Column */}
-          <div className="space-y-6 col-span-3">
+          <div className="space-y-6 md:col-span-3">
             {/* Personal Data Section - Alterna entre revisão e edição */}
             <div className="bg-white rounded-lg p-6 border border-[#EDEDF1]">
               {isEditing ? (
@@ -377,6 +408,11 @@ export default function CheckoutPage() {
                     {error instanceof Error ? error.message : "Ocorreu um erro ao processar o pagamento"}
                   </div>
                 )}
+                {/* Mobile Order Summary - Visible only on screens smaller than md */}
+                <div className="md:hidden mt-6">
+                  <OrderSummary />
+                </div>
+
 
                 <div className="flex items-center justify-center gap-2 text-[#828791] text-sm">
                   <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -392,35 +428,8 @@ export default function CheckoutPage() {
           </div>
 
           {/* Right Column - Order Summary */}
-          <div className="lg:sticky lg:top-24 h-fit col-span-2">
-            <div className="bg-white rounded-lg p-6 border border-[#EDEDF1]">
-              <div className="flex items-start gap-3 mb-6">
-                <div>
-                  <h3 className="text-[#0D0C22] font-semibold text-sm leading-tight">
-                    Bilhete da Rifa
-                  </h3>
-                  <p className="text-[#828791] text-xs mt-1">Quantidade: 1</p>
-                </div>
-              </div>
-
-              <div className="space-y-3 pt-4 border-t border-[#EDEDF1]">
-                <div className="flex items-start justify-between text-sm">
-                  <div className="flex items-start gap-2 text-[#828791]">
-                    <span>Subtotal</span>
-                  </div>
-                  <span className="text-[#0D0C22]">R$ {basePrice.toFixed(2)}</span>
-                </div>
-
-                <div
-                  className="flex items-center justify-between font-semibold pt-3 border-t border-[#EDEDF1]">
-                  <div className="flex items-center gap-2 text-[#0D0C22]">
-                    <span className="text-lg">$</span>
-                    <span>Total</span>
-                  </div>
-                  <span className="text-[#0D0C22] text-lg">R$ {calculateTotal().toFixed(2)}</span>
-                </div>
-              </div>
-            </div>
+          <div className="hidden md:block md:col-span-2 lg:sticky lg:top-24 h-fit">
+            <OrderSummary />
           </div>
         </div>
       </main>
