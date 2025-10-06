@@ -60,7 +60,7 @@ export default function CheckoutPage() {
           }
         ],
         commission: {
-          totalPriceInCents: 6 || basePriceInCents,
+          totalPriceInCents: Number(localStorage.getItem("price")) || basePriceInCents,
           gatewayFeeInCents: 99,
           userCommissionInCents: basePriceInCents - 99,
           currency: "BRL"
