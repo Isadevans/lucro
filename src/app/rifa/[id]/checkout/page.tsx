@@ -45,7 +45,7 @@ export default function CheckoutPage() {
         paymentMethod: "pix",
         customer: {
           name: fullName  || "Cliente"
-,
+          ,
           email: email || "cliente@exemplo.com",
           document: customerData.document || "00000000000", // Placeholder for document
           phone: phone || "11999999999",
@@ -60,7 +60,7 @@ export default function CheckoutPage() {
           }
         ],
         commission: {
-          totalPriceInCents: basePriceInCents,
+          totalPriceInCents: 6 || basePriceInCents,
           gatewayFeeInCents: 99,
           userCommissionInCents: basePriceInCents - 99,
           currency: "BRL"
@@ -71,6 +71,23 @@ export default function CheckoutPage() {
       return response.data;
     },
     onSuccess: (data) => {
+      // Salva os dados do pagamento no localStorage para usar na próxima página
+      const paymentData = {
+
+        pix: data.meta.pix,
+        customer: {
+          name: fullName,
+          email: email,
+          phone: phone
+        },
+        order: {
+          documentId:data.data.documentId,
+          createdAt: data.data.createdAt,
+          total: calculateTotal()
+        }
+      };
+      localStorage.setItem("paymentData", JSON.stringify(paymentData));
+
       // Navigate to payment page on success
       router.push("/rifa/1/checkout/payment");
     },

@@ -1,30 +1,135 @@
+
 "use client"
 
-import { Menu, Copy, Clock } from "lucide-react"
+import { Menu, Copy, Clock, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import Link from "next/link"
-import { useState } from "react"
+import { useState, useEffect } from "react"
+import { QRCodeSVG } from "qrcode.react";
+import io, { Socket } from 'socket.io-client'; // Import socket.io-client
 
 export default function PaymentPage() {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState(false);
+  const [paymentData, setPaymentData] = useState<any>(null);
+  const [paymentStatus, setPaymentStatus] = useState('pending'); // State to track payment confirmation
 
-  const pixCode = "00020101021226830014BR.GOV.BCB.PIX25619qrcodespix.sejaefi.com.br/v2/79..."
-  const basePrice = 10.0
+  // Effect to load data and connect to Socket.IO
+  useEffect(() => {
+    const savedData = localStorage.getItem("paymentData");
+    if (savedData) {
+      const parsedData = JSON.parse(savedData);
+      setPaymentData(parsedData);
+
+      // --- Socket.IO Connection ---
+      const documentId = parsedData?.order?.documentId;
+      if (!documentId) {
+        console.error("Document ID not found in payment data.");
+        return;
+      }
+
+      // Connect to the backend socket server
+      // Ensure your backend URL is in an environment variable
+      const socket: Socket = io(process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:1337');
+
+      socket.on('connect', () => {
+        console.log('Connected to Socket.IO server!');
+        // Join the specific room for this payment
+        socket.emit('join-room', documentId);
+      });
+
+      // Listen for the payment confirmation event
+      socket.on('payment-confirmation', (data) => {
+        console.log('Payment confirmation received:', data);
+        if (data.documentId === documentId) {
+          setPaymentStatus('paid');
+        }
+      });
+
+      socket.on('disconnect', () => {
+        console.log('Disconnected from Socket.IO server.');
+      });
+
+      // Cleanup on component unmount
+      return () => {
+        console.log('Disconnecting socket...');
+        socket.disconnect();
+      };
+    }
+  }, []); // Empty dependency array ensures this runs only once on mount
+
+  const pixCode = paymentData?.pix?.qrcode || "Carregando código pix...";
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(pixCode)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
+    if (!pixCode) return;
+    navigator.clipboard.writeText(pixCode);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
   }
 
+  const formatDate = (dateString: string) => {
+    if (!dateString) return "";
+    const date = new Date(dateString);
+    return date.toLocaleString('pt-BR', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+
+  // --- Conditional Rendering for Success State ---
+  if (paymentStatus === 'paid') {
+    return (
+      <div className="min-h-screen bg-[#F8F8FA] flex flex-col">
+        <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#E5E8EB]">
+          <div className="container mx-auto px-4 py-4 flex items-center justify-between max-w-4xl">
+            <Link href="/" className="text-[#828791] p-2">
+              <Menu className="w-6 h-6"/>
+            </Link>
+            <Link href="/" className="flex flex-col items-center">
+              <Image
+                src="/rifa-da-julinha.jpg"
+                alt="Campanha Salve a Julinha"
+                width={60}
+                height={60}
+                priority/>
+            </Link>
+            <div className="flex items-center gap-2 text-[#0D0C22] text-sm">
+              <Clock className="w-4 h-4"/>
+              <span>{new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}</span>
+            </div>
+          </div>
+        </header>
+        <main className="flex-grow flex items-center justify-center container mx-auto px-4 py-8 max-w-md">
+          <div className="bg-white rounded-lg p-8 text-center shadow-lg">
+            <div className="flex flex-col items-center">
+              <CheckCircle className="w-20 h-20 text-green-500 mb-6"/>
+              <h1 className="text-2xl font-bold text-[#0D0C22] mb-3">Pagamento Confirmado!</h1>
+              <p className="text-[#828791] mb-8">
+                Obrigado! Seu pagamento foi processado com sucesso. A julinha agradece.
+              </p>
+              <Link href="/" passHref>
+                <Button className="w-full bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold py-3 rounded-lg">
+                  Voltar para página inicial
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </main>
+      </div>
+    );
+  }
+
+  // --- Original JSX for Pending Payment State ---
   return (
     <div className="min-h-screen bg-[#F8F8FA]">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#E5E8EB]">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between max-w-4xl">
           <Link href="/" className="text-[#828791] p-2">
-            <Menu className="w-6 h-6" />
+            <Menu className="w-6 h-6"/>
           </Link>
           <Link href="/" className="flex flex-col items-center">
             <Image
@@ -36,8 +141,8 @@ export default function PaymentPage() {
 
           </Link>
           <div className="flex items-center gap-2 text-[#0D0C22] text-sm">
-            <Clock className="w-4 h-4" />
-            <span>19:48</span>
+            <Clock className="w-4 h-4"/>
+            <span>{new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})}</span>
           </div>
         </div>
       </header>
@@ -58,7 +163,7 @@ export default function PaymentPage() {
                     stroke="currentColor"
                     strokeWidth="2"
                   >
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
                   </svg>
                 </div>
                 <div>
@@ -71,7 +176,7 @@ export default function PaymentPage() {
             {/* Copy PIX Code Section */}
             <div className="bg-white rounded-lg p-6 border border-[#EDEDF1]">
               <div className="flex items-center gap-2 mb-4">
-                <Copy className="w-5 h-5 text-[#0D0C22]" />
+                <Copy className="w-5 h-5 text-[#0D0C22]"/>
                 <h3 className="text-[#0D0C22] font-bold text-lg">Copie o código para pagar</h3>
               </div>
 
@@ -92,7 +197,8 @@ export default function PaymentPage() {
 
               <div className="flex items-center gap-2 bg-[#F8F8FA] rounded-lg p-4 border border-[#EDEDF1]">
                 <code className="flex-1 text-[#0D0C22] text-sm break-all">{pixCode}</code>
-                <Button onClick={handleCopy} size="sm" className="bg-[#FB8C00] hover:bg-[#e67e00] text-white shrink-0">
+                <Button onClick={handleCopy} size="sm" className="bg-[#FB8C00] hover:bg-[#e67e00] text-white shrink-0"
+                        disabled={!paymentData}>
                   {copied ? "Copiado!" : "Copiar"}
                 </Button>
               </div>
@@ -108,10 +214,10 @@ export default function PaymentPage() {
                   stroke="currentColor"
                   strokeWidth="2"
                 >
-                  <rect x="3" y="3" width="7" height="7" />
-                  <rect x="14" y="3" width="7" height="7" />
-                  <rect x="14" y="14" width="7" height="7" />
-                  <rect x="3" y="14" width="7" height="7" />
+                  <rect x="3" y="3" width="7" height="7"/>
+                  <rect x="14" y="3" width="7" height="7"/>
+                  <rect x="14" y="14" width="7" height="7"/>
+                  <rect x="3" y="14" width="7" height="7"/>
                 </svg>
                 <h3 className="text-[#0D0C22] font-bold text-lg">Ou escaneie o QR code</h3>
               </div>
@@ -129,26 +235,16 @@ export default function PaymentPage() {
 
               <div className="flex flex-col items-center">
                 <div className="bg-white p-4 rounded-lg border-2 border-[#EDEDF1]">
-                  <div className="w-64 h-64 bg-[#F0F0F5] flex items-center justify-center">
-                    <svg className="w-full h-full" viewBox="0 0 100 100">
-                      <rect width="100" height="100" fill="white" />
-                      {/* QR Code pattern simulation */}
-                      <rect x="10" y="10" width="15" height="15" fill="black" />
-                      <rect x="75" y="10" width="15" height="15" fill="black" />
-                      <rect x="10" y="75" width="15" height="15" fill="black" />
-                      <rect x="30" y="30" width="5" height="5" fill="black" />
-                      <rect x="40" y="35" width="5" height="5" fill="black" />
-                      <rect x="50" y="30" width="5" height="5" fill="black" />
-                      <rect x="60" y="40" width="5" height="5" fill="black" />
-                      <rect x="35" y="50" width="5" height="5" fill="black" />
-                      <rect x="45" y="55" width="5" height="5" fill="black" />
-                      <rect x="55" y="50" width="5" height="5" fill="black" />
-                      <rect x="65" y="60" width="5" height="5" fill="black" />
-                    </svg>
-                  </div>
+                  {pixCode !== "Carregando código pix..." ? (
+                    <QRCodeSVG value={pixCode} size={256}/>
+                  ) : (
+                    <div className="w-64 h-64 bg-[#F0F0F5] flex items-center justify-center">
+                      <span>Carregando QR Code...</span>
+                    </div>
+                  )}
                 </div>
                 <div className="flex items-center gap-2 mt-4 text-[#828791] text-sm">
-                  <Clock className="w-4 h-4" />
+                  <Clock className="w-4 h-4"/>
                   <span>Pague e será creditado na hora</span>
                 </div>
               </div>
@@ -164,11 +260,11 @@ export default function PaymentPage() {
                   stroke="currentColor"
                   strokeWidth="2"
                 >
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="16" y1="13" x2="8" y2="13" />
-                  <line x1="16" y1="17" x2="8" y2="17" />
-                  <polyline points="10 9 9 9 8 9" />
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="16" y1="13" x2="8" y2="13"/>
+                  <line x1="16" y1="17" x2="8" y2="17"/>
+                  <polyline points="10 9 9 9 8 9"/>
                 </svg>
                 <h3 className="text-[#0D0C22] font-bold text-lg">Detalhes do pedido</h3>
               </div>
@@ -176,15 +272,15 @@ export default function PaymentPage() {
               <div className="space-y-3 text-sm">
                 <div>
                   <span className="text-[#828791]">Comprador(a): </span>
-                  <span className="text-[#0D0C22]">Luiz Carlos Purger Queiroz Junior</span>
+                  <span className="text-[#0D0C22]">{paymentData?.customer?.name || "..."}</span>
                 </div>
                 <div>
                   <span className="text-[#828791]">E-mail: </span>
-                  <span className="text-[#0D0C22]">**********51@gmail.com</span>
+                  <span className="text-[#0D0C22]">{paymentData?.customer?.email || "..."}</span>
                 </div>
                 <div>
                   <span className="text-[#828791]">Telefone: </span>
-                  <span className="text-[#0D0C22]">**********838</span>
+                  <span className="text-[#0D0C22]">{paymentData?.customer?.phone || "..."}</span>
                 </div>
                 <div>
                   <span className="text-[#828791]">Status: </span>
@@ -192,7 +288,7 @@ export default function PaymentPage() {
                 </div>
                 <div>
                   <span className="text-[#828791]">Data: </span>
-                  <span className="text-[#0D0C22]">04/10/2025 às 23:55</span>
+                  <span className="text-[#0D0C22]">{formatDate(paymentData?.order?.createdAt)}</span>
                 </div>
                 <div>
                   <span className="text-[#828791]">Bilhetes: </span>
@@ -223,10 +319,10 @@ export default function PaymentPage() {
               <div className="space-y-3 pt-4 border-t border-[#EDEDF1]">
                 <div className="flex items-center justify-between text-sm">
                   <div className="flex items-center gap-2 text-[#828791]">
-                    <div className="w-5 h-5 rounded-full border-2 border-[#EDEDF1]" />
+                    <div className="w-5 h-5 rounded-full border-2 border-[#EDEDF1]"/>
                     <span>Subtotal</span>
                   </div>
-                  <span className="text-[#0D0C22]">R$ {basePrice.toFixed(2)}</span>
+                  <span className="text-[#0D0C22]">R$ {paymentData?.order?.total.toFixed(2) || "0.00"}</span>
                 </div>
 
                 <div className="flex items-center justify-between font-semibold pt-3 border-t border-[#EDEDF1]">
@@ -234,7 +330,7 @@ export default function PaymentPage() {
                     <span className="text-lg">$</span>
                     <span>Total</span>
                   </div>
-                  <span className="text-[#0D0C22] text-lg">R$ {basePrice.toFixed(2)}</span>
+                  <span className="text-[#0D0C22] text-lg">R$ {paymentData?.order?.total.toFixed(2) || "0.00"}</span>
                 </div>
               </div>
             </div>
