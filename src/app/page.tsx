@@ -97,7 +97,7 @@ export default function RifaJulinhaPage() {
                     >
                         <div className="flex gap-4">
                             <Image
-                                src="/flamengo-jersey-autographed.jpg"
+                                src="https://rifei.imgix.net/uploads/images/md2vtti4mfc56dckhgijmnpd.png?auto=format&ixlib=react-9.10.0&w=1946"
                                 alt="2 Camisas Autografadas do Flamengo"
                                 width={80}
                                 height={80}
