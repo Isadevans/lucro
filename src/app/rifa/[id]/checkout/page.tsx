@@ -28,6 +28,7 @@ export default function CheckoutPage() {
   const [confirmPhone, setConfirmPhone] = useState("")
   const [email, setEmail] = useState("")
   const [phoneError, setPhoneError] = useState("")
+  const [noEmail, setNoEmail] = useState(false) // Novo estado para o checkbox de email
 
   const basePrice = 10.0
   const upsells = [
@@ -46,7 +47,7 @@ export default function CheckoutPage() {
         customer: {
           name: fullName  || "Cliente"
           ,
-          email: email || "cliente@exemplo.com",
+          email: email || "cliente@exemplo.com", // Opcional, fallback já existe
           document: customerData.document || "00000000000", // Placeholder for document
           phone: phone || "11999999999",
           country: "BR"
@@ -102,18 +103,32 @@ export default function CheckoutPage() {
     const savedData = localStorage.getItem("userData")
     if (savedData) {
       const userData = JSON.parse(savedData)
+      // Se nome ou telefone não existirem, força o modo de edição
+      if (!userData.fullName || !userData.phone) {
+        setIsEditing(true)
+        return
+      }
+
       setFullName(userData.fullName)
       setPhone(userData.phone)
       setConfirmPhone(userData.phone) // Preenche a confirmação também
-      setEmail(userData.email)
+      setEmail(userData.email || "") // Garante que email seja uma string
+
+      if (!userData.email) {
+        setNoEmail(true)
+      }
+
 
       // Update customerData state as well
       setCustomerData({
         name: userData.fullName,
-        email: userData.email,
+        email: userData.email || "",
         phone: userData.phone,
         document: userData.document || "",
       })
+    } else {
+      // Se não houver dados, começa no modo de edição
+      setIsEditing(true)
     }
   }, [])
 
@@ -135,18 +150,25 @@ export default function CheckoutPage() {
       return
     }
 
+    // Validação para garantir que nome e telefone não estão vazios
+    if (!fullName.trim() || !phone.trim()) {
+      // Idealmente, o botão estaria desabilitado, mas é uma boa prática ter essa checagem.
+      return;
+    }
+
+
     setPhoneError("") // Limpa o erro se os telefones coincidirem
     const userData = {
       fullName,
       phone,
-      email,
+      email: noEmail ? "" : email, // Salva email vazio se o checkbox estiver marcado
     }
 
     // Update customerData state too
     setCustomerData({
       ...customerData,
       name: fullName,
-      email: email,
+      email: noEmail ? "" : email,
       phone: phone,
     })
 
@@ -158,13 +180,22 @@ export default function CheckoutPage() {
     if (isEditing) {
       // Se estiver editando, primeiro salva os dados
       handleSaveChanges()
-      if(phone === confirmPhone) {
+      if(phone === confirmPhone && fullName && phone) {
         submitPayment()
       }
     } else {
-      submitPayment()
+      // Se não estiver editando, verifica se os dados obrigatórios existem
+      if(fullName && phone){
+        submitPayment()
+      }
     }
   }
+
+  // Variável para checar se o formulário de edição está inválido
+  const isEditFormInvalid = !fullName.trim() || !phone.trim() || !confirmPhone.trim() || phone !== confirmPhone;
+  // Variável para checar se os dados principais são válidos para finalizar a compra
+  const isCheckoutDataInvalid = !fullName.trim() || !phone.trim();
+
 
   const OrderSummary = () => (
     <div className="bg-white rounded-lg p-6 border border-[#EDEDF1]">
@@ -234,34 +265,44 @@ export default function CheckoutPage() {
                     <h3 className="text-[#0D0C22] font-bold text-lg">Dados pessoais</h3>
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-[#828791]">Nome completo</label>
+                    <label className="text-sm font-medium text-[#828791]">Nome completo *</label>
                     <input
                       type="text"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       className="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 caret-blue-500 text-[#0D0C22] placeholder:text-[#828791]"
                       placeholder="Digite seu nome completo"
+                      required
                     />
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-sm font-medium text-[#828791]">Telefone com DDD</label>
+                      <label className="text-sm font-medium text-[#828791]">Telefone com DDD *</label>
                       <input
                         type="text"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         className="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 caret-blue-500 text-[#0D0C22] placeholder:text-[#828791]"
                         placeholder="(99) 99999-9999"
+                        required
                       />
                     </div>
                     <div>
-                      <label className="text-sm font-medium text-[#828791]">Confirmar telefone</label>
+                      <label className="text-sm font-medium text-[#828791]">Confirmar telefone *</label>
                       <input
                         type="text"
                         value={confirmPhone}
-                        onChange={(e) => setConfirmPhone(e.target.value)}
+                        onChange={(e) => {
+                          setConfirmPhone(e.target.value)
+                          if (phone !== e.target.value) {
+                            setPhoneError("Os telefones não coincidem!")
+                          } else {
+                            setPhoneError("")
+                          }
+                        }}
                         className={`mt-1 block w-full px-3 py-2 bg-white border rounded-md shadow-sm focus:outline-none ${phoneError ? 'border-red-500 focus:ring-red-500 focus:border-red-500' : 'border-gray-300 focus:ring-blue-500 focus:border-blue-500 caret-blue-500'} text-[#0D0C22] placeholder:text-[#828791]`}
                         placeholder="Confirme o telefone"
+                        required
                       />
                       {phoneError && <p className="text-red-500 text-xs mt-1">{phoneError}</p>}
                     </div>
@@ -272,13 +313,32 @@ export default function CheckoutPage() {
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 caret-blue-500 text-[#0D0C22] placeholder:text-[#828791]"
+                      className="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 caret-blue-500 text-[#0D0C22] placeholder:text-[#828791] disabled:bg-gray-100"
                       placeholder="Digite seu e-mail"
+                      disabled={noEmail}
                     />
+                  </div>
+                  <div className="flex items-center">
+                    <input
+                      id="no-email"
+                      type="checkbox"
+                      checked={noEmail}
+                      onChange={(e) => {
+                        setNoEmail(e.target.checked);
+                        if (e.target.checked) {
+                          setEmail(""); // Limpa o email se a caixa for marcada
+                        }
+                      }}
+                      className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    />
+                    <label htmlFor="no-email" className="ml-2 block text-sm text-[#828791]">
+                      Não possuo e-mail
+                    </label>
                   </div>
                   <Button
                     onClick={handleSaveChanges}
-                    className="w-full bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold py-3 rounded-lg"
+                    disabled={isEditFormInvalid}
+                    className="w-full bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold py-3 rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed"
                   >
                     Continuar
                   </Button>
@@ -310,7 +370,7 @@ export default function CheckoutPage() {
                       </div>
                       <div>
                         <span className="text-[#828791]">E-mail:</span>
-                        <p className="text-[#0D0C22] font-medium">{email}</p>
+                        <p className="text-[#0D0C22] font-medium">{email || "Não informado"}</p>
                       </div>
                     </div>
                   </div>
@@ -379,8 +439,8 @@ export default function CheckoutPage() {
 
                 <Button
                   onClick={handleFinalizarCompra}
-                  disabled={isLoading}
-                  className="w-full bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-lg py-6 rounded-lg"
+                  disabled={isLoading || isCheckoutDataInvalid}
+                  className="w-full bg-[#0066FF] hover:bg-[#0052CC] text-white font-semibold text-lg py-6 rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed"
                 >
                   {isLoading ? (
                     <>
