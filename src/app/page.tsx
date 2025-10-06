@@ -354,15 +354,6 @@ export default function RifaJulinhaPage() {
                     </Link>
                 </div>
 
-                {/* Ver mais button */}
-                <div className="flex justify-center mt-6">
-                    <Button
-                        variant="outline"
-                        className="bg-white border-[#E5E8EB] text-[#0D0C22] hover:bg-[#F0F0F5] hover:text-[#0D0C22] px-8"
-                    >
-                        Ver mais
-                    </Button>
-                </div>
             </section>
 
             {/* Footer */}
