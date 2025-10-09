@@ -41,6 +41,7 @@ export default function CheckoutPage() {
   const { mutate: submitPayment, isPending:isLoading, error, isSuccess, data } = useMutation({
     mutationFn: async () => {
       const basePriceInCents = Math.round(calculateTotal() * 100);
+      const unformattedPhone = phone.replace(/\D/g, ''); // Remove a formatação
 
       const response = await axios.post(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/payments`, {
         paymentMethod: "pix",
@@ -49,7 +50,7 @@ export default function CheckoutPage() {
           ,
           email: email || "cliente@exemplo.com", // Opcional, fallback já existe
           document: customerData.document || "00000000000", // Placeholder for document
-          phone: phone || "11999999999",
+          phone: unformattedPhone || "11999999999", // Envia o número sem formatação
           country: "BR"
         },
         products: [
@@ -72,6 +73,7 @@ export default function CheckoutPage() {
       return response.data;
     },
     onSuccess: (data) => {
+      const unformattedPhone = phone.replace(/\D/g, ''); // Remove a formatação
       // Salva os dados do pagamento no localStorage para usar na próxima página
       const paymentData = {
 
@@ -79,7 +81,7 @@ export default function CheckoutPage() {
         customer: {
           name: fullName,
           email: email,
-          phone: phone
+          phone: unformattedPhone // Salva o número sem formatação
         },
         order: {
           documentId:data.data.documentId,
@@ -97,8 +99,25 @@ export default function CheckoutPage() {
     }
   });
 
+  const formatPhoneNumber = (value: string) => {
+    if (!value) return ""
+    const numericValue = value.replace(/\D/g, "")
+    const len = numericValue.length
 
-  // Carregar dados do localStorage ao montar o componente
+    if (len === 0) {
+      return ""
+    }
+    if (len <= 2) {
+      return `(${numericValue}`
+    }
+    if (len <= 7) {
+      return `(${numericValue.slice(0, 2)}) ${numericValue.slice(2)}`
+    }
+    return `(${numericValue.slice(0, 2)}) ${numericValue.slice(
+      2,
+      7
+    )}-${numericValue.slice(7, 11)}`
+  }
   useEffect(() => {
     const savedData = localStorage.getItem("userData")
     if (savedData) {
@@ -109,9 +128,10 @@ export default function CheckoutPage() {
         return
       }
 
+      const formattedPhone = formatPhoneNumber(userData.phone)
       setFullName(userData.fullName)
-      setPhone(userData.phone)
-      setConfirmPhone(userData.phone) // Preenche a confirmação também
+      setPhone(formattedPhone)
+      setConfirmPhone(formattedPhone) // Preenche a confirmação também
       setEmail(userData.email || "") // Garante que email seja uma string
 
       if (!userData.email) {
@@ -123,7 +143,7 @@ export default function CheckoutPage() {
       setCustomerData({
         name: userData.fullName,
         email: userData.email || "",
-        phone: userData.phone,
+        phone: userData.phone, // Mantenha o número não formatado aqui
         document: userData.document || "",
       })
     } else {
@@ -131,7 +151,6 @@ export default function CheckoutPage() {
       setIsEditing(true)
     }
   }, [])
-
   const toggleUpsell = (id: number) => {
     setSelectedUpsells((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]))
   }
@@ -145,13 +164,16 @@ export default function CheckoutPage() {
   }
 
   const handleSaveChanges = () => {
-    if (phone !== confirmPhone) {
+    const unformattedPhone = phone.replace(/\D/g, '')
+    const unformattedConfirmPhone = confirmPhone.replace(/\D/g, '')
+
+    if (unformattedPhone !== unformattedConfirmPhone) {
       setPhoneError("Os telefones não coincidem!")
       return
     }
 
     // Validação para garantir que nome e telefone não estão vazios
-    if (!fullName.trim() || !phone.trim()) {
+    if (!fullName.trim() || !unformattedPhone.trim()) {
       // Idealmente, o botão estaria desabilitado, mas é uma boa prática ter essa checagem.
       return;
     }
@@ -160,8 +182,8 @@ export default function CheckoutPage() {
     setPhoneError("") // Limpa o erro se os telefones coincidirem
     const userData = {
       fullName,
-      phone,
-      email: noEmail ? "" : email, // Salva email vazio se o checkbox estiver marcado
+      phone: unformattedPhone, // Salva o número não formatado
+      email: noEmail ? "" : email,
     }
 
     // Update customerData state too
@@ -169,7 +191,7 @@ export default function CheckoutPage() {
       ...customerData,
       name: fullName,
       email: noEmail ? "" : email,
-      phone: phone,
+      phone: unformattedPhone, // Salva o número não formatado
     })
 
     localStorage.setItem("userData", JSON.stringify(userData))
@@ -177,20 +199,21 @@ export default function CheckoutPage() {
   }
 
   const handleFinalizarCompra = () => {
+    const unformattedPhone = phone.replace(/\D/g, '');
+    const unformattedConfirmPhone = confirmPhone.replace(/\D/g, '');
     if (isEditing) {
       // Se estiver editando, primeiro salva os dados
       handleSaveChanges()
-      if(phone === confirmPhone && fullName && phone) {
+      if(unformattedPhone === unformattedConfirmPhone && fullName && unformattedPhone) {
         submitPayment()
       }
     } else {
       // Se não estiver editando, verifica se os dados obrigatórios existem
-      if(fullName && phone){
+      if(fullName && unformattedPhone){
         submitPayment()
       }
     }
   }
-
   // Variável para checar se o formulário de edição está inválido
   const isEditFormInvalid = !fullName.trim() || !phone.trim() || !confirmPhone.trim() || phone !== confirmPhone;
   // Variável para checar se os dados principais são válidos para finalizar a compra
@@ -281,7 +304,7 @@ export default function CheckoutPage() {
                       <input
                         type="text"
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
+                        onChange={(e) => setPhone(formatPhoneNumber(e.target.value))} // MODIFICADO AQUI
                         className="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 caret-blue-500 text-[#0D0C22] placeholder:text-[#828791]"
                         placeholder="(99) 99999-9999"
                         required
@@ -293,8 +316,9 @@ export default function CheckoutPage() {
                         type="text"
                         value={confirmPhone}
                         onChange={(e) => {
-                          setConfirmPhone(e.target.value)
-                          if (phone !== e.target.value) {
+                          const formattedValue = formatPhoneNumber(e.target.value); // MODIFICADO AQUI
+                          setConfirmPhone(formattedValue);
+                          if (phone !== formattedValue) { // MODIFICADO AQUI
                             setPhoneError("Os telefones não coincidem!")
                           } else {
                             setPhoneError("")
