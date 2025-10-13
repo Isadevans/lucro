@@ -6,7 +6,6 @@ import Link from "next/link"
 export default function RifaJulinhaPage() {
     return (
         <div className="min-h-screen bg-[#F8F8FA]">
-            {/* Header */}
             <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#E5E8EB]">
                 <div className="container mx-auto px-4 py-2 flex items-center justify-between max-w-4xl">
                     <button className="text-[#828791] cursor-pointer p-2">
@@ -24,7 +23,6 @@ export default function RifaJulinhaPage() {
                 </div>
             </header>
 
-            {/* Hero Banner */}
             <section className="mt-[72px] h-full w-full relative">
                 <div className="w-full h-full overflow-hidden max-h-[500px]">
                   <div className="relative w-full h-full xl:h-[500px]">
@@ -40,7 +38,6 @@ export default function RifaJulinhaPage() {
                 </div>
             </section>
 
-          {/* Campanhas Section */}
           <section className="container mx-auto px-4 py-6 max-w-2xl">
             <div className="flex items-center gap-3 mb-6">
               <div className="border border-[#0D0C22]/10 p-2  rounded-xl">
@@ -52,7 +49,6 @@ export default function RifaJulinhaPage() {
                     </div>
                 </div>
 
-                {/* Campaign Card */}
                 <div className="">
                     <Link
                         href="/rifa/1"
@@ -82,16 +78,13 @@ export default function RifaJulinhaPage() {
                 </div>
             </section>
 
-            {/* Últimos Sorteios Section */}
             <section className="container mx-auto px-4 py-8 max-w-2xl">
                 <div className="flex items-center gap-3 mb-6">
                     <Star className="text-3xl text-[#0D0C22]"/>
                     <h2 className="text-[#0D0C22] font-bold text-2xl">Últimos sorteios</h2>
                 </div>
 
-                {/* Raffle Cards */}
                 <div className="space-y-4">
-                    {/* Card 1 */}
                     <Link
                         href="/rifa/1"
                         className="bg-white rounded-lg p-4 border border-[#E5E8EB] block hover:shadow-md transition-shadow"
@@ -123,7 +116,6 @@ export default function RifaJulinhaPage() {
                         </div>
                     </Link>
 
-                    {/* Card 2 */}
                     <Link
                         href="/rifa/1"
                         className="bg-white rounded-lg p-4 border border-[#E5E8EB] block hover:shadow-md transition-shadow"
@@ -147,7 +139,6 @@ export default function RifaJulinhaPage() {
                         </div>
                     </Link>
 
-                    {/* Card 3 */}
                     <Link
                         href="/rifa/1"
                         className="bg-white rounded-lg p-4 border border-[#E5E8EB] block hover:shadow-md transition-shadow"
@@ -171,7 +162,6 @@ export default function RifaJulinhaPage() {
                         </div>
                     </Link>
 
-                    {/* Card 4 */}
                     <Link
                         href="/rifa/1"
                         className="bg-white rounded-lg p-4 border border-[#E5E8EB] block hover:shadow-md transition-shadow"
@@ -195,7 +185,6 @@ export default function RifaJulinhaPage() {
                         </div>
                     </Link>
 
-                    {/* Card 5 */}
                     <Link
                         href="/rifa/1"
                         className="bg-white rounded-lg p-4 border border-[#E5E8EB] block hover:shadow-md transition-shadow"
@@ -220,7 +209,6 @@ export default function RifaJulinhaPage() {
                         </div>
                     </Link>
 
-                    {/* Card 6 */}
                     <Link
                         href="/rifa/1"
                         className="bg-white rounded-lg p-4 border border-[#E5E8EB] block hover:shadow-md transition-shadow"
@@ -245,7 +233,6 @@ export default function RifaJulinhaPage() {
                         </div>
                     </Link>
 
-                    {/* Card 7 */}
                     <Link
                         href="/rifa/1"
                         className="bg-white rounded-lg p-4 border border-[#E5E8EB] block hover:shadow-md transition-shadow"
