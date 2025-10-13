@@ -20,7 +20,7 @@ export default function RaffleDetailPage() {
   // Lógica do contador regressivo
   useEffect(() => {
     // Defina a data e hora do sorteio (15 de Outubro de 2025, às 23:59:59)
-    const countdownDate = new Date("2025-10-15T19:00:00").getTime();
+    const countdownDate = new Date("2025-10-19T20:00:00").getTime();
 
     const interval = setInterval(() => {
       const now = new Date().getTime();
@@ -97,7 +97,7 @@ export default function RaffleDetailPage() {
           <div className="bg-white col-span-3 rounded-lg overflow-hidden shadow-sm border border-[#E5E8EB]">
             <div className="relative w-full aspect-video h-full">
               <Image
-                src="/julinha-campanha.jpeg"
+                src="https://rifei.imgix.net/uploads/images/shjoe31ltdy7dh8s2xl3gh1r.png?auto=format&ixlib=react-9.10.0&w=1946"
                 alt="Rifa TERA Completo 0 KM ou 140 Mil no PIX"
                 priority
                 fill
@@ -110,7 +110,7 @@ export default function RaffleDetailPage() {
           <div className="space-y-6 col-span-2">
             {/* Title and Price */}
             <div className="bg-white rounded-lg p-6 border border-[#E5E8EB]">
-              <h1 className="text-[#0D0C22] font-bold text-xl mb-2">RIFA TERA COMPLETO 0 KM OU 140 MIL NO
+              <h1 className="text-[#0D0C22] font-bold text-xl mb-2">FIAT TORO @JUNTOSPELOLIPE OU R$100.000,00 NO PIX
                 PIX</h1>
               <p className="text-[#828791] text-sm">
                 Por apenas <span className="text-[#0D0C22] font-bold text-lg">R$ 5,00</span>
@@ -158,36 +158,41 @@ export default function RaffleDetailPage() {
         <div className="mt-4 bg-white rounded-lg p-6 border border-[#EDEDF1]">
           <h2 className="text-[#0D0C22] font-bold text-xl mb-4">Descrição:</h2>
           <div className="space-y-4 text-[#828791]">
-            <div className="flex items-start gap-2">
-              <span className="text-xl">🚗</span>
-              <p>
-                <span className="text-[#0D0C22] font-semibold">Prêmio Principal</span>: um Tera 0 km ou
-                140 Mil no Pix a
-                partir de 2 bilhetes. Sorteio dia 15/10/25.
-              </p>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-xl">💰</span>
-              <p>
-                <span className="text-[#0D0C22] font-semibold">Prêmios da Semana</span>: R$ 1 mil a
-                partir de 3
-                bilhetes; R$ 5 mil a partir de 5 bilhetes; R$ 8 mil a partir de 10 bilhetes. Sorteio dia
-                11/10 para
-                compras entre 04/10 e 10/10.
-              </p>
-            </div>
-            <div className="flex items-start gap-2">
-              <span className="text-xl">🏍️</span>
-              <p>
-                <span className="text-[#0D0C22] font-semibold">Maior Comprador</span>: uma moto Honda
-                Start 160cc 0km
-                para quem comprar mais bilhetes até o final da rifa.
-              </p>
-            </div>
+            💛 Rifa Solidária: Com apenas R$10,00 (DEZ REAIS) você pode ajudar o Lipe vencer a Duchenne e ainda concorrer a uma Toro 2024 ou R$100.000,00 (CEM MIL REAIS) no PIX. 💛
+
+            🚗 A Toro 2024 que está sendo sorteada é o veículo da família. O ganhador pode escolher entre a Toro ou R$100.000,00 (CEM MIL REAIS) no PIX, diretamente na sua conta bancária. 💰
+
+            🗓️ Como será o sorteio?
+
+            O sorteio será no Instagram @juntospelolipe, siga o nosso perfil e não perca nenhuma atualização.
+
+            👦🏻 Quem é o Lipe?
+
+            O Lipe tem 11 anos e foi diagnosticado com Distrofia Muscular de Duchenne, uma doença genética rara, progressiva e degenerativa.
+
+            Aos poucos, ela vai paralisando todos os músculos do corpo dele. Até que um dia, os pulmões e o coração param e o levam à morte.
+
+            ❤️‍🩹 Existe uma esperança.
+
+            A única chance de salvar a vida do Lipe é um medicamento chamado Elevidys. Mas o custo dele é altíssimo: R$17.000.000,00 (DEZESSETE MILHÕES DE REAIS).
+
+            🆘 Estamos em uma corrida contra o tempo, e só conseguiremos chegar lá com a sua ajuda.
+
+            🌟 Como participar?
+
+            Com apenas R$10,00 (dez reais), você garante um número para concorrer a uma Toro 2024, que é o carro da nossa família, ou, se preferir, R$100.000,00 no PIX.
+
+            Mas o mais importante: você estará nos ajudando a dar uma nova chance para o Lipe.
+
+            📢 Por que participar da rifa solidária?
+
+            O tempo está passando rápido demais, e com ele, o Lipe está perdendo movimentos, força e qualidade de vida.
+
+            ⚠️ Por favor, compre o máximo de números que puder. Compartilhe nossa história com seus amigos e familiares.
+            Precisamos da sua ajuda.
           </div>
         </div>
 
-        {/* Tickets Section */}
         <div className="mt-4 bg-white rounded-lg p-6 border border-[#EDEDF1]">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
@@ -286,33 +291,6 @@ export default function RaffleDetailPage() {
           </Link>
         </div>
 
-        {/* Top Buyers Section */}
-        <div className="mt-4 bg-white rounded-lg p-6 border border-[#EDEDF1]">
-          <div className="flex items-center gap-3 mb-6">
-            <BarChart3 className="w-6 h-6 text-[#0D0C22]"/>
-            <h2 className="text-[#0D0C22] font-bold text-xl">Maiores compradores</h2>
-          </div>
-
-          <div className="space-y-4">
-            {[
-              {position: "1º", name: "Keitson Fernandes"},
-              {position: "2º", name: "Fernanda Maciel de Paulo"},
-              {position: "3º", name: "Douglas Antonio Soares De Souza"},
-              {position: "4º", name: "Fabricio Miranda Pereira"},
-              {position: "5º", name: "Jose Roberto"},
-              {position: "6º", name: "Sebastião Silvério Nunes da Costa"},
-              {position: "7º", name: "Luiz Antônio mendes da silva junior"},
-              {position: "8º", name: "Vivian Teixeira"},
-              {position: "9º", name: "Sueli Quintão Batista"},
-              {position: "10º", name: "Willian Ferreira"},
-            ].map((buyer) => (
-              <div key={buyer.position} className="flex items-center gap-4 py-2">
-                <span className="text-[#0D0C22] font-bold text-xl min-w-[40px]">{buyer.position}</span>
-                <span className="text-[#0D0C22]">{buyer.name}</span>
-              </div>
-            ))}
-          </div>
-        </div>
       </main>
 
       {/* Footer */}
@@ -321,11 +299,11 @@ export default function RaffleDetailPage() {
           <div className="flex flex-col gap-2">
             <h3 className="text-[#0D0C22] font-semibold text-lg mb-4 text-start">Informações</h3>
             <div className="flex flex-col items-start space-y-2 mb-6">
-              <a href="#" className="flex items-center gap-2 text-[#828791] hover:text-[#0D0C22] text-sm">
+              <a target="_blank" href="https://rifei.com.br/termos-de-uso" className="flex items-center gap-2 text-[#828791] hover:text-[#0D0C22] text-sm">
                 <span>Termos de uso</span>
                 <ExternalLink className="w-3 h-3"/>
               </a>
-              <a href="#" className="flex items-center gap-2 text-[#828791] hover:text-[#0D0C22] text-sm">
+              <a target="_blank" href="https://rifei.com.br/politica-de-privacidade" className="flex items-center gap-2 text-[#828791] hover:text-[#0D0C22] text-sm">
                 <span>Política de privacidade</span>
                 <ExternalLink className="w-3 h-3"/>
               </a>

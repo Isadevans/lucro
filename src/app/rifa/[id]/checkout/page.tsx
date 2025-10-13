@@ -12,7 +12,6 @@ import {getTrackingParams} from "@/lib/utils";
 
 export default function CheckoutPage() {
   const router = useRouter()
-  const [showReviewModal, setShowReviewModal] = useState(false)
   const [selectedUpsells, setSelectedUpsells] = useState<number[]>([])
   const [customerData, setCustomerData] = useState({
     name: "",
