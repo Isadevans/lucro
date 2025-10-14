@@ -292,16 +292,15 @@ export default function PaymentPage() {
             <div className="bg-white rounded-lg p-6 border border-[#EDEDF1]">
               <div className="flex items-start gap-3 mb-6">
                 <Image
-                  src="/julinha.png"
-                  alt="Rifa"
-                  width={80}
-                  height={80}
-                  className="rounded-lg object-cover"
+                  src="https://rifei.imgix.net/uploads/images/shjoe31ltdy7dh8s2xl3gh1r.png?auto=format&ixlib=react-9.10.0&w=1946"
+                  alt="Rifa TERA Completo 0 KM ou 140 Mil no PIX"
+                  priority
+                  fill
+                  className="object-cover"
                 />
                 <div>
                   <h3 className="text-[#0D0C22] font-semibold text-sm leading-tight">
-                    RIFA TERA COMPLETO 0 KM OU 140 MIL NO PIX
-                  </h3>
+                    FIAT TORO @JUNTOSPELOLIPE OU R$100.000,00 NO PIX                  </h3>
                 </div>
               </div>
 
