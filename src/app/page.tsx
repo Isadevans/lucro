@@ -81,6 +81,7 @@ export default function RaffleDetailPage() {
         setShowReset(false);
       }
     }
+
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
@@ -110,12 +111,7 @@ export default function RaffleDetailPage() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#E5E8EB]">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between max-w-3xl">
           <Link href="/" className="flex flex-col items-center">
-            <Image
-              src="/rifa-da-julinha.jpg"
-              alt="Campanha Salve a Julinha"
-              width={60}
-              height={60}
-              priority/></Link>
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="#fb8c00" viewBox="0 0 24 24"><path fill="#ffffff" d="m3.3 5.8l14.3-1.5 1.4 14.3-14.2 1.4z"></path><path d="M24 0v3.71l-.22.01c-.96.05-1.78.73-2.03 1.67-.07.23-.09.67-.05.9.07.48.28.89.61 1.23.4.42.95.66 1.52.68l.17.01v3.78l-.05.01c-.15.03-.48.14-.59.2-.57.29-1 .82-1.17 1.43-.05.19-.06.24-.06.58 0 .35.01.39.06.58.06.24.24.59.37.77.33.43.82.75 1.33.85l.11.02v3.44l-11.97 2.05C5.45 23.05.05 23.97.04 23.98 0 23.98 0 23.5 0 14.06 0 8.6.01 4.14.02 4.14c0 0 5.4-.93 11.99-2.07C18.6.93 23.99 0 24 0zM12.48 6.4c-.49.04-.66.06-4.44.71l-1.46.25v5.63c0 4.49.01 5.62.03 5.62.01-.01.71-.13 1.55-.27l1.53-.26v-2.13c0-2 0-2.12.04-2.13.1-.03.96-.16 1.13-.17.71-.05 1.13.15 1.55.76.08.1.48.79.91 1.53.42.74.78 1.35.79 1.36.01.02 3.28-.53 3.3-.55 0 0-.47-.84-1.55-2.69-.51-.88-.86-1.31-1.3-1.6-.26-.17-.65-.31-.88-.31-.06 0-.03-.02.17-.12 1.11-.59 1.75-1.37 1.97-2.42.05-.23.05-.29.05-.74 0-.53-.02-.71-.14-1.06-.29-.86-.99-1.31-2.18-1.41-.27-.02-.74-.02-1.07 0z"></path><path d="M11.27 8.68c-.07.01-.46.07-.85.14-.39.07-.71.12-.72.12-.01 0-.01.65-.01 1.44v1.43l.06-.01c.03-.01.34-.06.71-.12.95-.17 1.21-.24 1.55-.42.4-.22.64-.53.73-.98.06-.29.05-.75-.03-.98-.11-.33-.28-.5-.61-.59-.14-.04-.62-.06-.83-.03z"></path></svg>          </Link>
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
@@ -153,7 +149,7 @@ export default function RaffleDetailPage() {
                 fill
                 className="object-cover"
 
-              />                        </div>
+              /></div>
           </div>
 
           {/* Right Column - Details */}
@@ -187,15 +183,15 @@ export default function RaffleDetailPage() {
                   <div className="text-[#828791] text-xs">minutos</div>
                 </div>
               </div>
-            </div>          </div>
+            </div>
+          </div>
         </div>
 
 
-
         {/* Promotions Section */}
-        <div className="mt-4 bg-white rounded-lg p-6 border border-[#EDEDF1]">
+        <div className="mt-4 bg-white rounded-lg py-6 border border-[#EDEDF1]">
           <div className="flex items-center gap-3 mb-4">
-     <BadgePercent className="text-[#0d0c22]"/>
+            <BadgePercent className="text-[#0d0c22]"/>
             <div>
               <h2 className="text-[#0D0C22] font-bold text-xl">Promoções</h2>
               <p className="text-[#828791] text-sm">Compre mais barato!</p>
@@ -222,7 +218,7 @@ export default function RaffleDetailPage() {
         </div>
 
 
-        <div className="mt-4 bg-white rounded-lg p-6 border border-[#EDEDF1]">
+        <div className="mt-4 bg-white rounded-lg py-6 border border-[#EDEDF1]">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded ">
@@ -316,23 +312,25 @@ export default function RaffleDetailPage() {
 
           {/* Price before discount */}
           <div className="text-center mb-2 text-red-500">
-            De <span className="line-through">R$ {originalPrice.toFixed(2).replace('.',',')}</span> por
+            De <span className="line-through">R$ {originalPrice.toFixed(2).replace('.', ',')}</span> por
           </div>
 
 
           {/* Participate Button */}
-          <Link href={`/rifa/1/checkout`}>
-            <Button
-              className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold text-lg py-6 rounded-lg">
-              Participar (R$ {(quantity * pricePerTicket).toFixed(2).replace('.',',')})
-            </Button>
-          </Link>
+          <div className="w-full flex justify-center items-centerk">
+            <Link href={`/rifa/1/checkout`}>
+              <Button
+                className="w-full px-8  max-w-[240px] bg-green-600 hover:bg-green-700 text-white font-semibold  py-6 rounded-lg">
+                Participar (R$ {(quantity * pricePerTicket).toFixed(2).replace('.', ',')})
+              </Button>
+            </Link>
+          </div>
         </div>
         {/* Prizes Section */}
         <div className="flex gap-2 items-center mt-4">
           <Award className="text-[#0D0C22]"/>
 
-          <h2 className="text-[#0D0C22] font-bold text-xl mb-4">Prêmios</h2>
+          <h2 className="text-[#0D0C22] font-bold text-xl ">Prêmios</h2>
         </div>
         <div className="mt-4 bg-white rounded-lg p-6 border border-[#EDEDF1]">
           <div className="space-y-3">
@@ -340,7 +338,8 @@ export default function RaffleDetailPage() {
               <span className="text-xl">🏅</span>
               <div>
                 <span className="text-[#0D0C22] font-semibold">1º ganhador(s):</span>
-                <p className="text-[#828791]">Volkswagen Tera Highline ou 140 Mil no Pix</p>
+                <p className="text-[#828791]">
+                  TORO 2024 OU R$100.000,00 NO PIX</p>
               </div>
             </div>
           </div>
@@ -350,11 +349,34 @@ export default function RaffleDetailPage() {
         <div className="flex gap-2 items-center mt-4">
           <MessageSquare className="text-[#0D0C22]"/>
 
-          <h2 className="text-[#0D0C22] font-bold text-xl mb-4">Descrição</h2>
-        </div>        <div className="mt-4 bg-white overflow-y-auto max-h-[300px] rounded-lg p-6 border border-[#EDEDF1]">
-        <div className="space-y-4 text-[#0D0C22]">
-          <p>💛 <strong>Rifa Solidária:</strong> Com apenas <strong>R$10,00 (DEZ REAIS)</strong> você pode ajudar o <strong>Lipe vencer a Duchenne</strong> e ainda concorrer a uma <strong>Toro 2024</strong> ou <strong>R$100.000,00 (CEM MIL REAIS)</strong> no <strong>PIX</strong>. 💛</p><p>🚗 A <strong>Toro 2024</strong> que está sendo sorteada é o <strong>veículo da família</strong>. O ganhador pode escolher entre a <strong>Toro</strong> ou <strong>R$100.000,00 (CEM MIL REAIS)</strong> no <strong>PIX</strong>, diretamente na sua conta bancária. 💰</p><p><span>🗓️ </span><strong><span>Como será o sorteio?</span></strong></p><p><span>O sorteio será</span><strong><span> no Instagram @juntospelolipe</span></strong><span>, siga o nosso perfil e não perca nenhuma atualização.</span></p><p>👦🏻 <strong>Quem é o Lipe?</strong></p><p>O <strong>Lipe tem 11 anos</strong> e foi diagnosticado com <strong>Distrofia Muscular de Duchenne</strong>, uma doença <strong>genética rara, progressiva e degenerativa</strong>.</p><p>Aos poucos, ela vai <strong>paralisando todos os músculos</strong> do corpo dele. Até que um dia, <strong>os pulmões e o coração param</strong> e o levam à morte.</p><p>❤️‍🩹 <strong>Existe uma esperança.</strong></p><p>A única chance de salvar a vida do Lipe é um medicamento chamado <strong>Elevidys</strong>. Mas o custo dele é altíssimo: <strong>R$17.000.000,00 (DEZESSETE MILHÕES DE REAIS).</strong></p><p>🆘 Estamos em uma <strong>corrida contra o tempo</strong>, e só conseguiremos chegar lá com a <strong>sua ajuda</strong>.</p><p>🌟 <strong>Como participar?</strong></p><p>Com apenas <strong>R$10,00 (dez reais)</strong>, você garante um número para concorrer a uma <strong>Toro 2024</strong>, que é o <strong>carro da nossa família</strong>, ou, se preferir, <strong>R$100.000,00 no PIX</strong>.</p><p>Mas o mais importante: você estará <strong>nos ajudando a dar uma nova chance para o Lipe.</strong></p><p>📢 <strong>Por que participar da rifa solidária?</strong></p><p>O <strong>tempo está passando rápido demais</strong>, e com ele, o <strong>Lipe está perdendo movimentos, força e qualidade de vida</strong>.</p><p>⚠️ Por favor, <strong>compre o máximo de números que puder</strong>. <strong>Compartilhe nossa história</strong> com seus amigos e familiares.<br/><strong>Precisamos da sua ajuda.</strong></p></div>
-      </div>
+          <h2 className="text-[#0D0C22] font-bold text-xl ">Descrição</h2>
+        </div>
+        <div className="mt-4 bg-white overflow-y-auto max-h-[400px] rounded-lg p-6 border border-[#EDEDF1]">
+          <div className="space-y-4 text-[#0D0C22]">
+            <p>💛 <strong>Rifa Solidária:</strong> Com apenas <strong>R$10,00 (DEZ REAIS)</strong> você pode ajudar
+              o <strong>Lipe vencer a Duchenne</strong> e ainda concorrer a uma <strong>Toro 2024</strong> ou <strong>R$100.000,00
+                (CEM MIL REAIS)</strong> no <strong>PIX</strong>. 💛</p><p>🚗 A <strong>Toro 2024</strong> que está sendo
+            sorteada é o <strong>veículo da família</strong>. O ganhador pode escolher entre
+            a <strong>Toro</strong> ou <strong>R$100.000,00 (CEM MIL REAIS)</strong> no <strong>PIX</strong>,
+            diretamente na sua conta bancária. 💰</p><p>
+            <span>🗓️ </span><strong><span>Como será o sorteio?</span></strong></p><p><span>O sorteio será</span><strong><span> no Instagram @juntospelolipe</span></strong><span>, siga o nosso perfil e não perca nenhuma atualização.</span>
+          </p><p>👦🏻 <strong>Quem é o Lipe?</strong></p><p>O <strong>Lipe tem 11 anos</strong> e foi diagnosticado
+            com <strong>Distrofia Muscular de Duchenne</strong>, uma doença <strong>genética rara, progressiva e
+              degenerativa</strong>.</p><p>Aos poucos, ela vai <strong>paralisando todos os músculos</strong> do corpo
+            dele. Até que um dia, <strong>os pulmões e o coração param</strong> e o levam à morte.</p><p>❤️‍🩹 <strong>Existe
+            uma esperança.</strong></p><p>A única chance de salvar a vida do Lipe é um medicamento
+            chamado <strong>Elevidys</strong>. Mas o custo dele é altíssimo: <strong>R$17.000.000,00 (DEZESSETE MILHÕES
+              DE REAIS).</strong></p><p>🆘 Estamos em uma <strong>corrida contra o tempo</strong>, e só conseguiremos
+            chegar lá com a <strong>sua ajuda</strong>.</p><p>🌟 <strong>Como participar?</strong></p><p>Com
+            apenas <strong>R$10,00 (dez reais)</strong>, você garante um número para concorrer a uma <strong>Toro
+              2024</strong>, que é o <strong>carro da nossa família</strong>, ou, se preferir, <strong>R$100.000,00 no
+              PIX</strong>.</p><p>Mas o mais importante: você estará <strong>nos ajudando a dar uma nova chance para o
+            Lipe.</strong></p><p>📢 <strong>Por que participar da rifa solidária?</strong></p><p>O <strong>tempo está
+            passando rápido demais</strong>, e com ele, o <strong>Lipe está perdendo movimentos, força e qualidade de
+            vida</strong>.</p><p>⚠️ Por favor, <strong>compre o máximo de números que puder</strong>. <strong>Compartilhe
+            nossa história</strong> com seus amigos e familiares.<br/><strong>Precisamos da sua ajuda.</strong></p>
+          </div>
+        </div>
       </main>
       {/* Footer */}
       <footer className="bg-white mt-12 py-8 border-t border-[#E5E8EB]">
@@ -362,11 +384,13 @@ export default function RaffleDetailPage() {
           <div className="flex flex-col gap-2">
             <h3 className="text-[#0D0C22] font-semibold text-lg mb-4 text-start">Informações</h3>
             <div className="flex flex-col items-start space-y-2 mb-6">
-              <a target="_blank" href="https://rifei.com.br/termos-de-uso" className="flex items-center gap-2 text-[#828791] hover:text-[#0D0C22] text-sm">
+              <a target="_blank" href="https://rifei.com.br/termos-de-uso"
+                 className="flex items-center gap-2 text-[#828791] hover:text-[#0D0C22] text-sm">
                 <span>Termos de uso</span>
                 <ExternalLink className="w-3 h-3"/>
               </a>
-              <a target="_blank" href="https://rifei.com.br/politica-de-privacidade" className="flex items-center gap-2 text-[#828791] hover:text-[#0D0C22] text-sm">
+              <a target="_blank" href="https://rifei.com.br/politica-de-privacidade"
+                 className="flex items-center gap-2 text-[#828791] hover:text-[#0D0C22] text-sm">
                 <span>Política de privacidade</span>
                 <ExternalLink className="w-3 h-3"/>
               </a>
@@ -375,7 +399,13 @@ export default function RaffleDetailPage() {
             <div className="flex items-center gap-4">
               <span className="text-[#828791] text-xs">Plataforma desenvolvida por</span>
               <div className="flex gap-1 items-center ">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fb8c00" viewBox="0 0 24 24"><path fill="#ffffff" d="m3.3 5.8l14.3-1.5 1.4 14.3-14.2 1.4z"></path><path d="M24 0v3.71l-.22.01c-.96.05-1.78.73-2.03 1.67-.07.23-.09.67-.05.9.07.48.28.89.61 1.23.4.42.95.66 1.52.68l.17.01v3.78l-.05.01c-.15.03-.48.14-.59.2-.57.29-1 .82-1.17 1.43-.05.19-.06.24-.06.58 0 .35.01.39.06.58.06.24.24.59.37.77.33.43.82.75 1.33.85l.11.02v3.44l-11.97 2.05C5.45 23.05.05 23.97.04 23.98 0 23.98 0 23.5 0 14.06 0 8.6.01 4.14.02 4.14c0 0 5.4-.93 11.99-2.07C18.6.93 23.99 0 24 0zM12.48 6.4c-.49.04-.66.06-4.44.71l-1.46.25v5.63c0 4.49.01 5.62.03 5.62.01-.01.71-.13 1.55-.27l1.53-.26v-2.13c0-2 0-2.12.04-2.13.1-.03.96-.16 1.13-.17.71-.05 1.13.15 1.55.76.08.1.48.79.91 1.53.42.74.78 1.35.79 1.36.01.02 3.28-.53 3.3-.55 0 0-.47-.84-1.55-2.69-.51-.88-.86-1.31-1.3-1.6-.26-.17-.65-.31-.88-.31-.06 0-.03-.02.17-.12 1.11-.59 1.75-1.37 1.97-2.42.05-.23.05-.29.05-.74 0-.53-.02-.71-.14-1.06-.29-.86-.99-1.31-2.18-1.41-.27-.02-.74-.02-1.07 0z"></path><path d="M11.27 8.68c-.07.01-.46.07-.85.14-.39.07-.71.12-.72.12-.01 0-.01.65-.01 1.44v1.43l.06-.01c.03-.01.34-.06.71-.12.95-.17 1.21-.24 1.55-.42.4-.22.64-.53.73-.98.06-.29.05-.75-.03-.98-.11-.33-.28-.5-.61-.59-.14-.04-.62-.06-.83-.03z"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fb8c00" viewBox="0 0 24 24">
+                  <path fill="#ffffff" d="m3.3 5.8l14.3-1.5 1.4 14.3-14.2 1.4z"></path>
+                  <path
+                    d="M24 0v3.71l-.22.01c-.96.05-1.78.73-2.03 1.67-.07.23-.09.67-.05.9.07.48.28.89.61 1.23.4.42.95.66 1.52.68l.17.01v3.78l-.05.01c-.15.03-.48.14-.59.2-.57.29-1 .82-1.17 1.43-.05.19-.06.24-.06.58 0 .35.01.39.06.58.06.24.24.59.37.77.33.43.82.75 1.33.85l.11.02v3.44l-11.97 2.05C5.45 23.05.05 23.97.04 23.98 0 23.98 0 23.5 0 14.06 0 8.6.01 4.14.02 4.14c0 0 5.4-.93 11.99-2.07C18.6.93 23.99 0 24 0zM12.48 6.4c-.49.04-.66.06-4.44.71l-1.46.25v5.63c0 4.49.01 5.62.03 5.62.01-.01.71-.13 1.55-.27l1.53-.26v-2.13c0-2 0-2.12.04-2.13.1-.03.96-.16 1.13-.17.71-.05 1.13.15 1.55.76.08.1.48.79.91 1.53.42.74.78 1.35.79 1.36.01.02 3.28-.53 3.3-.55 0 0-.47-.84-1.55-2.69-.51-.88-.86-1.31-1.3-1.6-.26-.17-.65-.31-.88-.31-.06 0-.03-.02.17-.12 1.11-.59 1.75-1.37 1.97-2.42.05-.23.05-.29.05-.74 0-.53-.02-.71-.14-1.06-.29-.86-.99-1.31-2.18-1.41-.27-.02-.74-.02-1.07 0z"></path>
+                  <path
+                    d="M11.27 8.68c-.07.01-.46.07-.85.14-.39.07-.71.12-.72.12-.01 0-.01.65-.01 1.44v1.43l.06-.01c.03-.01.34-.06.71-.12.95-.17 1.21-.24 1.55-.42.4-.22.64-.53.73-.98.06-.29.05-.75-.03-.98-.11-.33-.28-.5-.61-.59-.14-.04-.62-.06-.83-.03z"></path>
+                </svg>
 
                 <span className="text-black font-semibold text-sm">Rifei</span>
               </div>

@@ -10,9 +10,8 @@ import { QueryClientProvider } from "@/providers/query-client-provider"
 
 
 export const metadata: Metadata = {
-  title: "Rifa Solidária - Salve a Julinha",
-  description: "Ajude a salvar a Julinha participando das rifas",
-  generator: "v0.app",
+  title: "FIAT TORO @JUNTOSPELOLIPE OU R$100.000,00 NO PIX",
+  description: "Ajude a salvar a Lipe participando das rifas",
 }
 import { Inter } from 'next/font/google'
 
