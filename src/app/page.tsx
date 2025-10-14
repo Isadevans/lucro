@@ -1,3 +1,4 @@
+
 "use client"
 
 import {
@@ -16,27 +17,26 @@ import {
 import {Button} from "@/components/ui/button"
 import Image from "next/image"
 import Link from "next/link"
-import {useState, useEffect, useRef} from "react" // Importe o useEffect e useRef
-
+import {useState, useEffect, useRef} from "react"
+import { useRouter } from "next/navigation" // Import useRouter
 
 export default function RaffleDetailPage() {
   const MIN_QUANTITY = 10
-  const BASE_PRICE_PER_TICKET = 10.0 // Preço original para cálculo de desconto
+  const BASE_PRICE_PER_TICKET = 10.0
 
   const [quantity, setQuantity] = useState(MIN_QUANTITY)
   const [pricePerTicket, setPricePerTicket] = useState(0)
   const [originalPrice, setOriginalPrice] = useState(0)
   const [showReset, setShowReset] = useState(false)
   const resetRef = useRef<HTMLDivElement>(null)
+  const router = useRouter() // Initialize the router
 
-  // Estado para armazenar o tempo restante
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
     hours: 0,
     minutes: 0,
   });
 
-  // Lógica do contador regressivo
   useEffect(() => {
     const countdownDate = new Date("2025-10-19T20:00:00").getTime();
     const interval = setInterval(() => {
@@ -56,7 +56,6 @@ export default function RaffleDetailPage() {
     return () => clearInterval(interval);
   }, []);
 
-  // Efeito para calcular o preço com base na quantidade
   useEffect(() => {
     let newPrice;
     if (quantity >= 5000) {
@@ -74,7 +73,6 @@ export default function RaffleDetailPage() {
     setOriginalPrice(quantity * BASE_PRICE_PER_TICKET);
   }, [quantity]);
 
-  // Efeito para fechar o dropdown de reset ao clicar fora
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (resetRef.current && !resetRef.current.contains(event.target as Node)) {
@@ -87,7 +85,6 @@ export default function RaffleDetailPage() {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [resetRef]);
-
 
   const handleQuantityChange = (amount: number) => {
     const newQuantity = quantity + amount
@@ -105,13 +102,27 @@ export default function RaffleDetailPage() {
     setShowReset(false);
   }
 
+  // Function to save data to localStorage and navigate
+  const handleParticipateClick = () => {
+    const totalPrice = quantity * pricePerTicket;
+    const raffleData = {
+      quantity,
+      totalPrice,
+    };
+    // The localStorage is only accessible on the client-side.
+    localStorage.setItem("raffleData", JSON.stringify(raffleData));
+    // Programmatically navigate to the checkout page.
+    router.push("/rifa/1/checkout");
+  };
+
   return (
     <div className="min-h-screen bg-[#F8F8FA]">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white ">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between max-w-3xl">
           <Link href="/" className="flex flex-col items-center">
-            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="#fb8c00" viewBox="0 0 24 24"><path fill="#ffffff" d="m3.3 5.8l14.3-1.5 1.4 14.3-14.2 1.4z"></path><path d="M24 0v3.71l-.22.01c-.96.05-1.78.73-2.03 1.67-.07.23-.09.67-.05.9.07.48.28.89.61 1.23.4.42.95.66 1.52.68l.17.01v3.78l-.05.01c-.15.03-.48.14-.59.2-.57.29-1 .82-1.17 1.43-.05.19-.06.24-.06.58 0 .35.01.39.06.58.06.24.24.59.37.77.33.43.82.75 1.33.85l.11.02v3.44l-11.97 2.05C5.45 23.05.05 23.97.04 23.98 0 23.98 0 23.5 0 14.06 0 8.6.01 4.14.02 4.14c0 0 5.4-.93 11.99-2.07C18.6.93 23.99 0 24 0zM12.48 6.4c-.49.04-.66.06-4.44.71l-1.46.25v5.63c0 4.49.01 5.62.03 5.62.01-.01.71-.13 1.55-.27l1.53-.26v-2.13c0-2 0-2.12.04-2.13.1-.03.96-.16 1.13-.17.71-.05 1.13.15 1.55.76.08.1.48.79.91 1.53.42.74.78 1.35.79 1.36.01.02 3.28-.53 3.3-.55 0 0-.47-.84-1.55-2.69-.51-.88-.86-1.31-1.3-1.6-.26-.17-.65-.31-.88-.31-.06 0-.03-.02.17-.12 1.11-.59 1.75-1.37 1.97-2.42.05-.23.05-.29.05-.74 0-.53-.02-.71-.14-1.06-.29-.86-.99-1.31-2.18-1.41-.27-.02-.74-.02-1.07 0z"></path><path d="M11.27 8.68c-.07.01-.46.07-.85.14-.39.07-.71.12-.72.12-.01 0-.01.65-.01 1.44v1.43l.06-.01c.03-.01.34-.06.71-.12.95-.17 1.21-.24 1.55-.42.4-.22.64-.53.73-.98.06-.29.05-.75-.03-.98-.11-.33-.28-.5-.61-.59-.14-.04-.62-.06-.83-.03z"></path></svg>          </Link>
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="#fb8c00" viewBox="0 0 24 24"><path fill="#ffffff" d="m3.3 5.8l14.3-1.5 1.4 14.3-14.2 1.4z"></path><path d="M24 0v3.71l-.22.01c-.96.05-1.78.73-2.03 1.67-.07.23-.09.67-.05.9.07.48.28.89.61 1.23.4.42.95.66 1.52.68l.17.01v3.78l-.05.01c-.15.03-.48.14-.59.2-.57.29-1 .82-1.17 1.43-.05.19-.06.24-.06.58 0 .35.01.39.06.58.06.24.24.59.37.77.33.43.82.75 1.33.85l.11.02v3.44l-11.97 2.05C5.45 23.05.05 23.97.04 23.98 0 23.98 0 23.5 0 14.06 0 8.6.01 4.14.02 4.14c0 0 5.4-.93 11.99-2.07C18.6.93 23.99 0 24 0zM12.48 6.4c-.49.04-.66.06-4.44.71l-1.46.25v5.63c0 4.49.01 5.62.03 5.62.01-.01.71-.13 1.55-.27l1.53-.26v-2.13c0-2 0-2.12.04-2.13.1-.03.96-.16 1.13-.17.71-.05 1.13.15 1.55.76.08.1.48.79.91 1.53.42.74.78 1.35.79 1.36.01.02 3.28-.53 3.3-.55 0 0-.47-.84-1.55-2.69-.51-.88-.86-1.31-1.3-1.6-.26-.17-.65-.31-.88-.31-.06 0-.03-.02.17-.12 1.11-.59 1.75-1.37 1.97-2.42.05-.23.05-.29.05-.74 0-.53-.02-.71-.14-1.06-.29-.86-.99-1.31-2.18-1.41-.27-.02-.74-.02-1.07 0z"></path><path d="M11.27 8.68c-.07.01-.46.07-.85.14-.39.07-.71.12-.72.12-.01 0-.01.65-.01 1.44v1.43l.06-.01c.03-.01.34-.06.71-.12.95-.17 1.21-.24 1.55-.42.4-.22.64-.53.73-.98.06-.29.05-.75-.03-.98-.11-.33-.28-.5-.61-.59-.14-.04-.62-.06-.83-.03z"></path></svg>
+          </Link>
           <div className="flex items-center gap-2">
             <Button
               variant="outline"
@@ -315,15 +326,14 @@ export default function RaffleDetailPage() {
             De <span className="line-through">R$ {originalPrice.toFixed(2).replace('.', ',')}</span> por
           </div>
 
-
           {/* Participate Button */}
           <div className="w-full flex justify-center items-centerk">
-            <Link href={`/rifa/1/checkout`}>
-              <Button
-                className="w-full px-8  max-w-[240px] bg-green-600 hover:bg-green-700 text-white font-semibold  p-6 rounded-lg">
-                Participar (R$ {(quantity * pricePerTicket).toFixed(2).replace('.', ',')})
-              </Button>
-            </Link>
+            {/* Changed Link to Button with onClick handler */}
+            <Button
+              onClick={handleParticipateClick}
+              className="w-full px-8  max-w-[240px] bg-green-600 hover:bg-green-700 text-white font-semibold  p-6 rounded-lg">
+              Participar (R$ {(quantity * pricePerTicket).toFixed(2).replace('.', ',')})
+            </Button>
           </div>
         </div>
         {/* Prizes Section */}
