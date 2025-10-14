@@ -46,7 +46,7 @@ export default function RootLayout({
     </head>
     <body className={`font-sans ${inter.className} `}>
     <QueryClientProvider>
-      <Suspense fallback={null}>{children}</Suspense>
+        <Suspense fallback={null}>{children}</Suspense>
     </QueryClientProvider>
     <Analytics />
     </body>

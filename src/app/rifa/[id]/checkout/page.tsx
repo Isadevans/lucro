@@ -1,17 +1,28 @@
 "use client"
-
-import { Clock, Edit,  User } from "lucide-react"
+import { Clock, Edit, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import Link from "next/link"
-import { useState, useEffect } from "react"
+import { useState, useEffect, Suspense } from "react"
 import { useRouter } from "next/navigation"
 import axios from "axios"
 import { useMutation } from "@tanstack/react-query"
-import {getTrackingParams} from "@/lib/utils";
+import { getTrackingParams } from "@/lib/utils";
 
-export default function CheckoutPage() {
+function CheckoutComponent() {
   const router = useRouter()
+  const [quantity, setQuantity] = useState(0);
+  const [basePrice, setBasePrice] = useState(0);
+
+  useEffect(() => {
+    const raffleData = localStorage.getItem("raffleData");
+    if (raffleData) {
+      const { quantity, totalPrice } = JSON.parse(raffleData);
+      setQuantity(quantity);
+      setBasePrice(totalPrice);
+    }
+  }, []);
+
   const [selectedUpsells, setSelectedUpsells] = useState<number[]>([])
   const [customerData, setCustomerData] = useState({
     name: "",
@@ -27,9 +38,8 @@ export default function CheckoutPage() {
   const [confirmPhone, setConfirmPhone] = useState("")
   const [email, setEmail] = useState("")
   const [phoneError, setPhoneError] = useState("")
-  const [noEmail, setNoEmail] = useState(false) // Novo estado para o checkbox de email
+  const [noEmail, setNoEmail] = useState(false)
 
-  const basePrice = 10.0
   const upsells = [
     { id: 1, tickets: 2, price: 7.0 },
     { id: 2, tickets: 4, price: 14.0 },
@@ -37,7 +47,7 @@ export default function CheckoutPage() {
   ]
 
   // Payment mutation
-  const { mutate: submitPayment, isPending:isLoading, error, isSuccess, data } = useMutation({
+  const { mutate: submitPayment, isPending: isLoading, error, isSuccess, data } = useMutation({
     mutationFn: async () => {
       const basePriceInCents = Math.round(calculateTotal() * 100);
       const unformattedPhone = phone.replace(/\D/g, ''); // Remove a formatação
@@ -45,7 +55,7 @@ export default function CheckoutPage() {
       const response = await axios.post(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/payments`, {
         paymentMethod: "pix",
         customer: {
-          name: fullName  || "Cliente"
+          name: fullName || "Cliente"
           ,
           email: email || "cliente@exemplo.com", // Opcional, fallback já existe
           document: customerData.document || "00000000000", // Placeholder for document
@@ -56,7 +66,7 @@ export default function CheckoutPage() {
           {
             id: "RAFFLE-TICKET-001",
             name: "Bilhete da Rifa",
-            quantity: 1,
+            quantity: quantity, // Usa a quantidade recebida
             priceInCents: basePriceInCents
           }
         ],
@@ -83,7 +93,7 @@ export default function CheckoutPage() {
           phone: unformattedPhone // Salva o número sem formatação
         },
         order: {
-          documentId:data.data.documentId,
+          documentId: data.data.documentId,
           createdAt: data.data.createdAt,
           total: calculateTotal()
         }
@@ -161,7 +171,6 @@ export default function CheckoutPage() {
     }, 0)
     return basePrice + upsellTotal
   }
-
   const handleSaveChanges = () => {
     const unformattedPhone = phone.replace(/\D/g, '')
     const unformattedConfirmPhone = confirmPhone.replace(/\D/g, '')
@@ -203,12 +212,12 @@ export default function CheckoutPage() {
     if (isEditing) {
       // Se estiver editando, primeiro salva os dados
       handleSaveChanges()
-      if(unformattedPhone === unformattedConfirmPhone && fullName && unformattedPhone) {
+      if (unformattedPhone === unformattedConfirmPhone && fullName && unformattedPhone) {
         submitPayment()
       }
     } else {
       // Se não estiver editando, verifica se os dados obrigatórios existem
-      if(fullName && unformattedPhone){
+      if (fullName && unformattedPhone) {
         submitPayment()
       }
     }
@@ -231,10 +240,10 @@ export default function CheckoutPage() {
           className="object-cover"
 
         />            <div>
-          <h3 className="text-[#0D0C22] font-semibold text-sm leading-tight">
-            FIAT TORO @JUNTOSPELOLIPE OU R$100.000,00 NO PIX          </h3>
-          <p className="text-[#828791] text-xs mt-1">Quantidade: 1</p>
-        </div>
+        <h3 className="text-[#0D0C22] font-semibold text-sm leading-tight">
+          FIAT TORO @JUNTOSPELOLIPE OU R$100.000,00 NO PIX          </h3>
+        <p className="text-[#828791] text-xs mt-1">Quantidade: {quantity}</p>
+      </div>
       </div>
 
       <div className="space-y-3 pt-4 border-t border-[#EDEDF1]">
@@ -263,7 +272,8 @@ export default function CheckoutPage() {
       <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-[#E5E8EB]">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between max-w-3xl">
           <Link href="/" className="flex flex-col items-center">
-            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="#fb8c00" viewBox="0 0 24 24"><path fill="#ffffff" d="m3.3 5.8l14.3-1.5 1.4 14.3-14.2 1.4z"></path><path d="M24 0v3.71l-.22.01c-.96.05-1.78.73-2.03 1.67-.07.23-.09.67-.05.9.07.48.28.89.61 1.23.4.42.95.66 1.52.68l.17.01v3.78l-.05.01c-.15.03-.48.14-.59.2-.57.29-1 .82-1.17 1.43-.05.19-.06.24-.06.58 0 .35.01.39.06.58.06.24.24.59.37.77.33.43.82.75 1.33.85l.11.02v3.44l-11.97 2.05C5.45 23.05.05 23.97.04 23.98 0 23.98 0 23.5 0 14.06 0 8.6.01 4.14.02 4.14c0 0 5.4-.93 11.99-2.07C18.6.93 23.99 0 24 0zM12.48 6.4c-.49.04-.66.06-4.44.71l-1.46.25v5.63c0 4.49.01 5.62.03 5.62.01-.01.71-.13 1.55-.27l1.53-.26v-2.13c0-2 0-2.12.04-2.13.1-.03.96-.16 1.13-.17.71-.05 1.13.15 1.55.76.08.1.48.79.91 1.53.42.74.78 1.35.79 1.36.01.02 3.28-.53 3.3-.55 0 0-.47-.84-1.55-2.69-.51-.88-.86-1.31-1.3-1.6-.26-.17-.65-.31-.88-.31-.06 0-.03-.02.17-.12 1.11-.59 1.75-1.37 1.97-2.42.05-.23.05-.29.05-.74 0-.53-.02-.71-.14-1.06-.29-.86-.99-1.31-2.18-1.41-.27-.02-.74-.02-1.07 0z"></path><path d="M11.27 8.68c-.07.01-.46.07-.85.14-.39.07-.71.12-.72.12-.01 0-.01.65-.01 1.44v1.43l.06-.01c.03-.01.34-.06.71-.12.95-.17 1.21-.24 1.55-.42.4-.22.64-.53.73-.98.06-.29.05-.75-.03-.98-.11-.33-.28-.5-.61-.59-.14-.04-.62-.06-.83-.03z"></path></svg>          </Link>
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="#fb8c00" viewBox="0 0 24 24"><path fill="#ffffff" d="m3.3 5.8l14.3-1.5 1.4 14.3-14.2 1.4z"></path><path d="M24 0v3.71l-.22.01c-.96.05-1.78.73-2.03 1.67-.07.23-.09.67-.05.9.07.48.28.89.61 1.23.4.42.95.66 1.52.68l.17.01v3.78l-.05.01c-.15.03-.48.14-.59.2-.57.29-1 .82-1.17 1.43-.05.19-.06.24-.06.58 0 .35.01.39.06.58.06.24.24.59.37.77.33.43.82.75 1.33.85l.11.02v3.44l-11.97 2.05C5.45 23.05.05 23.97.04 23.98 0 23.98 0 23.5 0 14.06 0 8.6.01 4.14.02 4.14c0 0 5.4-.93 11.99-2.07C18.6.93 23.99 0 24 0zM12.48 6.4c-.49.04-.66.06-4.44.71l-1.46.25v5.63c0 4.49.01 5.62.03 5.62.01-.01.71-.13 1.55-.27l1.53-.26v-2.13c0-2 0-2.12.04-2.13.1-.03.96-.16 1.13-.17.71-.05 1.13.15 1.55.76.08.1.48.79.91 1.53.42.74.78 1.35.79 1.36.01.02 3.28-.53 3.3-.55 0 0-.47-.84-1.55-2.69-.51-.88-.86-1.31-1.3-1.6-.26-.17-.65-.31-.88-.31-.06 0-.03-.02.17-.12 1.11-.59 1.75-1.37 1.97-2.42.05-.23.05-.29.05-.74 0-.53-.02-.71-.14-1.06-.29-.86-.99-1.31-2.18-1.41-.27-.02-.74-.02-1.07 0z"></path><path d="M11.27 8.68c-.07.01-.46.07-.85.14-.39.07-.71.12-.72.12-.01 0-.01.65-.01 1.44v1.43l.06-.01c.03-.01.34-.06.71-.12.95-.17 1.21-.24 1.55-.42.4-.22.64-.53.73-.98.06-.29.05-.75-.03-.98-.11-.33-.28-.5-.61-.59-.14-.04-.62-.06-.83-.03z"></path></svg>
+          </Link>
           <div className="flex items-center gap-2 text-[#0D0C22] text-sm">
             <Clock className="w-4 h-4" />
             <span>{new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
@@ -284,7 +294,7 @@ export default function CheckoutPage() {
                 // MODO DE EDIÇÃO
                 <div className="space-y-6">
                   <div className="flex items-center gap-2 mb-4">
-                    <User className="w-6 h-6 text-[#0D0C22]"/>
+                    <User className="w-6 h-6 text-[#0D0C22]" />
                     <h3 className="text-[#0D0C22] font-bold text-lg">Dados pessoais</h3>
                   </div>
                   <div>
@@ -434,8 +444,8 @@ export default function CheckoutPage() {
                         className="w-5 h-5 rounded border-[#EDEDF1] text-[#FB8C00] focus:ring-[#FB8C00]"
                       />
                       <span className="text-[#0D0C22] font-semibold">
-                                                +{upsell.tickets} bilhetes por apenas R$ {upsell.price.toFixed(2)}
-                                            </span>
+                        +{upsell.tickets} bilhetes por apenas R$ {upsell.price.toFixed(2)}
+                      </span>
                     </label>
                   </div>
                 ))}
@@ -520,5 +530,14 @@ export default function CheckoutPage() {
 
       {/* Review Modal can be removed since it's not being used in the new flow */}
     </div>
+  )
+}
+
+// O hook useSearchParams deve ser usado dentro de um componente filho de <Suspense>
+export default function CheckoutPage() {
+  return (
+    <Suspense fallback={<div>Carregando...</div>}>
+      <CheckoutComponent />
+    </Suspense>
   )
 }
