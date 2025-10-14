@@ -280,7 +280,7 @@ export default function RaffleDetailPage() {
           {/* Participate Button */}
           <Link href={`/rifa/1/checkout`}>
             <Button
-              className="w-full bg-[#F9BBD4] hover:bg-[#f7a8c9] text-[#0D0C22] font-semibold text-lg py-6 rounded-lg">
+              className="w-full bg-[#F9BBD4] hover:bg-[#f7a8c9] text-[#0D0C22] font-semibold text-lg p-4 rounded-lg">
               Participar (R$ {(quantity * pricePerTicket).toFixed(2)})
             </Button>
           </Link>

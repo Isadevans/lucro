@@ -189,7 +189,7 @@ export default function RaffleDetailPage() {
 
 
         {/* Promotions Section */}
-        <div className="mt-4 bg-white rounded-lg py-6 border border-[#EDEDF1]">
+        <div className="mt-4 bg-white rounded-lg p-6 border border-[#EDEDF1]">
           <div className="flex items-center gap-3 mb-4">
             <BadgePercent className="text-[#0d0c22]"/>
             <div>
@@ -218,7 +218,7 @@ export default function RaffleDetailPage() {
         </div>
 
 
-        <div className="mt-4 bg-white rounded-lg py-6 border border-[#EDEDF1]">
+        <div className="mt-4 bg-white rounded-lg p-6 border border-[#EDEDF1]">
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded ">
@@ -320,7 +320,7 @@ export default function RaffleDetailPage() {
           <div className="w-full flex justify-center items-centerk">
             <Link href={`/rifa/1/checkout`}>
               <Button
-                className="w-full px-8  max-w-[240px] bg-green-600 hover:bg-green-700 text-white font-semibold  py-6 rounded-lg">
+                className="w-full px-8  max-w-[240px] bg-green-600 hover:bg-green-700 text-white font-semibold  p-6 rounded-lg">
                 Participar (R$ {(quantity * pricePerTicket).toFixed(2).replace('.', ',')})
               </Button>
             </Link>
